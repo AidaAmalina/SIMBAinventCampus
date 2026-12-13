@@ -67,9 +67,11 @@ $jumlah = count($data);
                                         <a href="?page=edit-rules&id=<?= (int) $d['id']; ?>"
                                            class="btn btn-warning btn-sm">Edit</a>
 
-                                        <a href="?page=hapus-rules&id=<?= (int) $d['id']; ?>"
-                                           class="btn btn-danger btn-sm"
-                                           onclick="return confirm('Yakin ingin menghapus aturan ini?')">Hapus</a>
+                                       <a href="?page=hapus-rules&id=<?= (int) $d['id']; ?>"
+                                            class="btn btn-danger btn-sm"
+                                            data-konfirmasi="Yakin ingin menghapus aturan ini?">
+                                            Hapus
+                                        </a>
                                     </td>
                                 </tr>
                             <?php endforeach; ?>

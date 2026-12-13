@@ -1,12 +1,20 @@
 <?php
-// ngambil data peminjaman yang sedang berlangsung
+$tcari = trim($_POST['tcari'] ?? '');
+$cari  = "%$tcari%";
+
+// ngambil data peminjaman yang sedang berlangsung (kalau kolom cari kosong, semua data tampil)
 $query = $db->sql("
     SELECT p.*, u.nama, u.nim
     FROM peminjaman p
     JOIN users u ON p.user_id = u.id
     WHERE p.status = 'sedang_dipinjam'
+      AND (p.kode_peminjaman LIKE ? 
+      OR u.nama LIKE ? 
+      OR u.nim LIKE ?
+      OR DATE_FORMAT(p.tanggal_pinjam, '%d-%m-%Y') LIKE ?
+      OR DATE_FORMAT(p.tanggal_kembali, '%d-%m-%Y') LIKE ?)
     ORDER BY p.tanggal_kembali ASC
-");
+", [$cari, $cari, $cari, $cari, $cari]);
 
 $data_pengembalian = $query->fetchAll(PDO::FETCH_ASSOC);
 ?>
@@ -30,6 +38,20 @@ $data_pengembalian = $query->fetchAll(PDO::FETCH_ASSOC);
                     </div>
 
                     <div class="card-body table-responsive">
+
+                        <form method="post" action="#" class="bar-cari">
+                            <input type="text" name="tcari" class="form-control cari"
+                                value="<?= htmlspecialchars($tcari); ?>"
+                                placeholder="Cari pengembalian...">
+
+                            <button type="submit" name="ccari" class="btn btn-tambah">
+                                <i class="bi bi-search"></i> Cari
+                            </button>
+
+                            <?php if ($tcari !== ''): ?>
+                                <a href="./?page=pengembalian" class="btn btn-kembali">Reset</a>
+                            <?php endif; ?>
+                        </form>
 
                         <table class="table table-bordered table-striped">
                             <thead>
@@ -78,11 +100,9 @@ $data_pengembalian = $query->fetchAll(PDO::FETCH_ASSOC);
 
                                 <?php else: ?>
 
-                                    <tr>
                                         <td colspan="7" class="text-center">
-                                            Belum ada barang yang sedang dipinjam.
+                                            <?= $tcari === '' ? 'Belum ada barang yang sedang dipinjam.' : 'Data tidak ditemukan.'; ?>
                                         </td>
-                                    </tr>
 
                                 <?php endif; ?>
 

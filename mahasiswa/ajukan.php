@@ -70,9 +70,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
             $_SESSION['pesan_sukses'] = "Berhasil mengajukan peminjaman!";
 
-            echo "<script>
-                window.location.href = 'index.php?page=saya';
-            </script>";
+            while (ob_get_level() > 0) {
+                ob_end_clean();
+            }
+            header('Location: index.php?page=saya');
             exit;
 
             } catch (Throwable $e) {
@@ -139,22 +140,3 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     <button type="submit" class="btn btn-simba">Kirim Pengajuan</button>
 </form>
-
-<script>
-document.querySelector('form').addEventListener('invalid', function (e) {
-    const pesan = {
-        tanggal_pinjam: 'Silakan isi tanggal mulai peminjaman.',
-        tanggal_kembali: 'Silakan isi tanggal pengembalian.',
-        keperluan: 'Silakan tuliskan keperluan peminjaman.'
-    };
-    if (e.target.validity.valueMissing && pesan[e.target.name]) {
-        e.target.setCustomValidity(pesan[e.target.name]);
-    }
-}, true);
-
-document.querySelector('form').addEventListener('input', function (e) {
-    e.target.setCustomValidity('');
-});
-
-
-</script>

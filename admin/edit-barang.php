@@ -198,29 +198,3 @@ if (isset($_POST['csimpan'])) {
     </div>
 </main>
 
-
-    <script>
-    // ngeganti text kalau kolomnya blm diisi
-    document.addEventListener('invalid', function (e) {
-        const input = e.target;
-        input.setCustomValidity('');
-
-        if (input.validity.valueMissing) {
-            const pesan = {
-                tkode: 'Kode barang belum diisi',
-                tnama: 'Nama barang belum diisi',
-                tkategori: 'Kategori belum diisi',
-                tstok: 'Jumlah stok belum diisi',
-                tkondisi: 'Silakan pilih kondisi barang'
-            };
-            input.setCustomValidity(pesan[input.name] || 'Kolom ini wajib diisi');
-        }
-    }, true);
-
-    // hapus pesan pas kolom mulai diisi
-    ['input', 'change'].forEach(function (jenis) {
-        document.addEventListener(jenis, function (e) {
-            e.target.setCustomValidity('');
-        });
-    });
-    </script>

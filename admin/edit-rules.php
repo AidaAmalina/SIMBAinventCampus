@@ -86,26 +86,4 @@ if (isset($_POST['csimpan'])) {
 
 
 
-    <script>
-    // ngeganti text kalau kolomnya blm diisi
-    document.addEventListener('invalid', function (e) {
-        const input = e.target;
-        input.setCustomValidity('');
-
-        if (input.validity.valueMissing) {
-            const pesan = {
-                judul: 'Judul aturan belum diisi',
-                isi: 'Isi aturan belum diisi'
-            };
-            input.setCustomValidity(pesan[input.name] || 'Kolom ini wajib diisi');
-        }
-    }, true);
-
-    // hapus pesan pas kolom mulai diisi
-    ['input', 'change'].forEach(function (jenis) {
-        document.addEventListener(jenis, function (e) {
-            e.target.setCustomValidity('');
-        });
-    });
-    </script>
 

@@ -48,7 +48,6 @@ $page = $_GET['page'] ?? 'dashboard';
             <?= e($f['pesan']); ?>
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
-        <script>setTimeout(function () { document.querySelector('.alert-dismissible').remove(); }, 4000);</script>
     <?php } ?>
     <footer class="app-footer">
         <strong>SIMBA InventCampus by AA</strong> - Sistem Informasi Peminjaman Barang Kampus

@@ -160,8 +160,8 @@ $data_barang = $query_barang->fetchAll(PDO::FETCH_ASSOC);
                             sebelum melakukan konfirmasi.
                         </p>
 
-                        <form method="POST"
-                            onsubmit="return confirm('Apakah kamu yakin barang sudah dikembalikan?')">
+                       <form method="POST"
+                            data-konfirmasi="Apakah kamu yakin barang sudah dikembalikan?">
 
                             <button type="submit" class="btn btn-success">
                                 <i class="bi bi-check-circle"></i>

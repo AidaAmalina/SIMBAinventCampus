@@ -161,7 +161,7 @@ $data_barang = $query_barang->fetchAll(PDO::FETCH_ASSOC);
                                     <input type="hidden" name="aksi" value="ambil">
 
                                     <button type="submit" class="btn btn-primary"
-                                        onclick="return confirm('Konfirmasi bahwa mahasiswa sudah mengambil barang?')">
+                                        data-konfirmasi="Konfirmasi bahwa mahasiswa sudah mengambil barang?">
                                         <i class="bi bi-box-arrow-up"></i>
                                         Konfirmasi Pengambilan
                                     </button>

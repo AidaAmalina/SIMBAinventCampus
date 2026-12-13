@@ -1,11 +1,20 @@
 <?php
-// ngambil data peminjaman beserta nama mahasiswa
+$tcari = trim($_POST['tcari'] ?? '');
+$cari  = "%$tcari%";
+
+// ngambil data peminjaman beserta nama mahasiswa (kalau kolom cari kosong, semua data tampil)
 $query = $db->sql("
     SELECT p.*, u.nama
     FROM peminjaman p
     JOIN users u ON p.user_id = u.id
+    WHERE p.kode_peminjaman LIKE ?
+        OR u.nama LIKE ?
+        OR p.keperluan LIKE ?
+        OR p.status LIKE ?
+        OR DATE_FORMAT(p.tanggal_pinjam, '%d-%m-%Y') LIKE ?
+        OR DATE_FORMAT(p.tanggal_kembali, '%d-%m-%Y') LIKE ?
     ORDER BY p.created_at DESC
-");
+", [$cari, $cari, $cari, $cari, $cari, $cari]);
 
 $data_peminjaman = $query->fetchAll(PDO::FETCH_ASSOC);
 ?>
@@ -30,6 +39,19 @@ $data_peminjaman = $query->fetchAll(PDO::FETCH_ASSOC);
                     </div>
 
                     <div class="card-body table-responsive">
+                        <form method="post" action="#" class="bar-cari">
+                            <input type="text" name="tcari" class="form-control cari"
+                                value="<?= htmlspecialchars($tcari); ?>"
+                                placeholder="Cari peminjaman...">
+
+                            <button type="submit" name="ccari" class="btn btn-tambah">
+                                <i class="bi bi-search"></i> Cari
+                            </button>
+
+                            <?php if ($tcari !== ''): ?>
+                                <a href="./?page=peminjaman" class="btn btn-kembali">Reset</a>
+                            <?php endif; ?>
+                        </form>
                         <table class="table table-bordered table-striped table-hover">
                             <thead>
                                 <tr>
@@ -67,7 +89,7 @@ $data_peminjaman = $query->fetchAll(PDO::FETCH_ASSOC);
                                 <?php else : ?>
                                     <tr>
                                         <td colspan="8" class="text-center">
-                                            Belum ada pengajuan peminjaman.
+                                            <?= $tcari === '' ? 'Belum ada pengajuan peminjaman.' : 'Data tidak ditemukan.'; ?>
                                         </td>
                                     </tr>
                                 <?php endif; ?>

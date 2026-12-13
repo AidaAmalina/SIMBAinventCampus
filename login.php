@@ -561,19 +561,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             </form>
 
-            <script>
-                document.querySelector('form').addEventListener('invalid',function(event){
-                    const input = event.target;
-
-                    if(input.name === 'password'){
-                        input.setCustomValidity('Silakan isi password akun anda.');
-                    }
-                },true);
-
-                document.querySelector('form').addEventListener('input', function(event) {
-                    event.target.setCustomValidity('');
-                });
-            </script>
 
             <!-- Informasi -->
             <div class="login-info">
@@ -596,6 +583,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 <!-- AdminLTE JS -->
 <script src="assets/adminlte/dist/js/adminlte.min.js"></script>
-
+<script src="assets/js/script.js"></script>
 </body>
 </html>
