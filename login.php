@@ -6,6 +6,7 @@ require_once "config/database_pdo.php"; // konekin file database
 $db = new Database();
 
 
+
 $error = "";
 
 // Proses login dihubungkan ke database 
@@ -49,6 +50,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 }
 ?>
 
+
 <!DOCTYPE html>
 <html lang="id">
 
@@ -79,12 +81,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         input,
         select,
         textarea {
-            font-family: 'Source Sans 3', sans-serif;
+            font-family: 'Poppins', sans-serif;
         }
         
         body {
             margin: 0;
-            background-color: #f4f7fc;
+            background-color: #F8F3EE;
 
         }
         .login-container {
@@ -95,7 +97,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         /* BAGIAN KIRI */
         .bagian-kiri {
             width: 55%;
-            background: linear-gradient(135deg, #190019, #2b124c, #522b5b);
+            background: linear-gradient(135deg, #1E1519, #1E1519, #55303B);
             color: white;
             padding: 55px 65px;
             display: flex;
@@ -130,7 +132,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         .brand-subtitle {
             font-size: 13px;
-            color: #dfb6b2;
+            color: #C9A08F;
             margin: 0;
         }
 
@@ -148,13 +150,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
 
         .left-content h1 span {
-            color: #dfb6b2;
+            color: #C9A08F;
         }
 
         .left-content p {
             font-size: 17px;
             line-height: 1.7;
-            color: #fbe4d8;
+            color: #EFE4D9;
         }
 
         .illustration {
@@ -183,7 +185,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         .illustration-card i {
             font-size: 40px;
-            color: #dfb6b2;
+            color: #C9A08F;
         }
 
         .illustration-card span {
@@ -192,7 +194,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
 
         .left-footer {
-            color: #dfb6b2;
+            color: #C9A08F;
             font-size: 13px;
             position: relative;
             z-index: 2;
@@ -225,7 +227,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             align-items: center;
             justify-content: center;
             padding: 40px;
-            background: #fbe4d8;
+            background: #FFFF;
         }
 
         .login-form {
@@ -240,7 +242,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         .login-heading h2 {
             font-size: 30px;
             font-weight: 700;
-            color: #190019;
+            color: #1E1519;
             margin-bottom: 8px;
         }
 
@@ -250,7 +252,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
 
         .form-label {
-            color: #522b5b;
+            color: #55303B;
             font-weight: 600;
             margin-bottom: 8px;
         }
@@ -261,24 +263,24 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         .input-group-text {
             background-color: #ffffff !important;
-            border: 1px solid #dfb6b2;
+            border: 1px solid #C9A08F;
             border-right: none;
-            color: #854f6c;
+            color: #55303B;
             padding: 10px 15px;
         }
 
         .form-control {
             height: 48px;
             background-color: #ffffff !important;
-            color: #190019 !important;
-            border: 1px solid #dfb6b2;
+            color: #1E1519 !important;
+            border: 1px solid #C9A08F;
             border-left: none;
             font-size: 15px;
             box-shadow: none !important;
         }
 
         .form-control:focus {
-            border-color: #854f6c;
+            border-color: #55303B;
         }
 
         /*buat katerangan dibawah inpu*/
@@ -299,14 +301,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
 
         .lupa-password a {
-            color: #854f6c;
+            color: #55303B;
             font-size: 14px;
             font-weight: 600;
             text-decoration: none;
         }
 
         .lupa-password a:hover {
-            color: #2b124c;
+            color: #1E1519;
             text-decoration: underline;
         }
 
@@ -315,7 +317,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             padding: 12px;
             border: none;
             border-radius: 8px;
-            background: #522b5b;
+            background: #55303B;
             color: white;
             font-size: 16px;
             font-weight: 600;
@@ -324,7 +326,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
 
         .login-button:hover {
-            background: #2b124c;
+            background: #1E1519;
             color: white;
         }
 

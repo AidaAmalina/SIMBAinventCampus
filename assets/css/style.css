@@ -5,12 +5,12 @@ body, button, input, select, textarea {
 }
 
 body { 
-    background-color: #fbe4d8; 
+    background-color: #FFFFFF; 
 }
 
 /* Sidebar */
 .app-sidebar { 
-    background-color: #190019 !important; 
+    background-color: #1E1519 !important; 
 }
 .sidebar-brand { 
     border-bottom: 1px solid rgba(255,255,255,0.12); 
@@ -26,36 +26,38 @@ body {
     font-size: 1.05rem; font-weight: 600; 
 }
 .sidebar-brand .bi { 
-    color: #DFB6B2; font-size: 1.3rem; 
+    color: #C9A08F; font-size: 1.3rem; 
 }
 .sidebar-menu .nav-link { 
-    color: #DFB6B2; font-weight: 400; 
+    color: #C9A08F; font-weight: 400; 
 }
 .sidebar-menu .nav-header { 
-    color: #B58AA5; 
+    color: #C9A08F; 
 }
 .sidebar-menu .nav-link:hover,
 .sidebar-menu .nav-link.active {
-    background-color: #522b5b !important;
+    background-color: #55303B !important;
     color: #ffffff;
 }
 
 /* Navbar */
 .app-header {
-    background-color: #fbe4d8;
-    border-bottom: 1px solid #DFB6B2;
-    box-shadow: 0 2px 8px rgba(25, 0, 25, 0.05);
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #EFE4D9;
+    box-shadow: 0 2px 8px rgba(30, 21, 25, 0.05);
 }
+
 .app-header .nav-link { 
-    color: #190019 !important; font-weight: 500; 
+    color: #1E1519 !important; font-weight: 500; 
 }
 
 /* Area konten */
 .app-main, .app-content, .app-content-header { 
-    background-color: #fbe4d8; 
+    background-color: #FFFFFF; 
 }
+
 .app-content-header h3 { 
-    color: #190019; font-weight: 600; 
+    color: #1E1519; font-weight: 600; 
 }
 
 /* Kartu */
@@ -63,172 +65,172 @@ body {
     border: none;
     border-radius: 10px;
     overflow: hidden;
-    box-shadow: 0 3px 12px rgba(25, 0, 25, 0.06);
+    box-shadow: 0 3px 12px rgba(30, 21, 25, 0.06);
 }
-.card-header { background-color: #FFFFFF; border-bottom: 1px solid #FBE4D8; }
-.card-title { color: #190019; font-weight: 600; }
+.card-header { background-color: #FFFFFF; border-bottom: 1px solid #EFE4D9; }
+.card-title { color: #1E1519; font-weight: 600; }
 
 /* Footer */
-.app-footer { background-color: white; color: #854f6c; }
+.app-footer { background-color: white; color: #55303B; }
 
 /* Tombol utama */
 .btn-simba {
-    background-color: #522b5b;
-    border-color: #522b5b;
+    background-color: #55303B;
+    border-color: #55303B;
     color: #ffffff;
     font-weight: 500;
 }
 .btn-simba:hover, .btn-simba:focus {
-    background-color: #2b124c;
-    border-color: #2b124c;
+    background-color: #1E1519;
+    border-color: #1E1519;
     color: #ffffff;
 }
 
 /* Tabel */
 .table thead th {
     background-color: #ffffff;
-    color: #522b5b;
+    color: #55303B;
     font-weight: 600;
-    border-bottom: 2px solid #FBE4D8;
+    border-bottom: 2px solid #EFE4D9;
     white-space: nowrap;
 }
 .table td { 
-    vertical-align: middle; color: #190019; 
+    vertical-align: middle; color: #1E1519; 
 }
 .foto-thumb {
     width: 52px;
     height: 52px;
     object-fit: cover;
     border-radius: 8px;
-    border: 1px solid #FBE4D8;
+    border: 1px solid #EFE4D9;
 }
 .foto-kosong {
     width: 52px;
     height: 52px;
     border-radius: 8px;
-    background: #FBE4D8;
-    color: #854F6C;
+    background: #EFE4D9;
+    color: #55303B;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 1.3rem;
 }
 .foto-preview { 
-    max-width: 180px; border-radius: 10px; border: 1px solid #FBE4D8; 
+    max-width: 180px; border-radius: 10px; border: 1px solid #EFE4D9; 
 }
 
 /* Form */
-.form-label { color: #522b5b; font-weight: 600; }
+.form-label { color: #55303B; font-weight: 600; }
 .form-control:focus, .form-select:focus {
-    border-color: #854f6c;
-    box-shadow: 0 0 0 0.2rem rgba(133, 79, 108, 0.2);
+    border-color: #55303B;
+    box-shadow: 0 0 0 0.2rem rgba(201, 160, 143, 0.35);
 }
 
 /* Sapaan dan kartu statistik (dashboard) */
 .welcome-card {
-    background: linear-gradient(120deg, #2B124C, #522B5B);
+    background: linear-gradient(120deg, #1E1519, #55303B);
     color: #FFFFFF;
     border-radius: 16px;
     padding: 28px;
     margin-bottom: 22px;
-    box-shadow: 0 5px 15px rgba(43, 18, 76, 0.15);
+    box-shadow: 0 5px 15px rgba(30, 21, 25, 0.15);
 }
 .welcome-card h3 { font-weight: 700; }
 
 .small-box {
     border-radius: 10px;
     overflow: hidden;
-    box-shadow: 0 3px 12px rgba(25, 0, 25, 0.08);
+    box-shadow: 0 3px 12px rgba(30, 21, 25, 0.08);
     margin-bottom: 22px;
 }
 .small-box h3 { font-weight: 600; }
 .small-box .inner { padding: 18px 76px 18px 18px; }
 .small-box p { margin-bottom: 0; font-size: 0.9rem; }
 .small-box .small-box-icon { opacity: 0.25; font-size: 3.5rem; }
-.stat-purple { background-color: #2B124C; color: #FFFFFF; }
-.stat-mauve  { background-color: #522B5B; color: #FFFFFF; }
-.stat-pink   { background-color: #854F6C; color: #FFFFFF; }
-.stat-peach  { background-color: #DFB6B2; color: #190019; }
+.stat-purple { background-color: #1E1519; color: #FFFFFF; }
+.stat-mauve  { background-color: #55303B; color: #FFFFFF; }
+.stat-pink   { background-color: #C9A08F; color: #1E1519; }
+.stat-peach  { background-color: #C9A08F; color: #1E1519; }
 
-.teks-ungu { color: #854F6C; }
+.teks-ungu { color: #55303B; }
 
 
 /*tambahan buat halaman admin*/
 
 html, html[data-bs-theme="dark"], html[data-bs-theme="light"] {
     color-scheme: light;
-    --bs-body-color: #190019;
-    --bs-body-color-rgb: 25, 0, 25;
-    --bs-emphasis-color: #190019;
-    --bs-secondary-color: #854F6C;
-    --bs-border-color: #FBE4D8;
+    --bs-body-color: #1E1519;
+    --bs-body-color-rgb: 30, 21, 25;
+    --bs-emphasis-color: #1E1519;
+    --bs-secondary-color: #55303B;
+    --bs-border-color: #EFE4D9;
 }
 
 .card {
     --bs-card-bg: #ffffff;
     --bs-card-cap-bg: #ffffff;
-    --bs-card-color: #190019;
+    --bs-card-color: #1E1519;
 }
 
 .table {
     --bs-table-bg: #fff;
-    --bs-table-color: #190019;
-    --bs-table-border-color: #FBE4D8;
-    --bs-table-striped-bg: #fbf3ee;
-    --bs-table-striped-color: #190019;
-    --bs-table-hover-bg: #fbf3ee;
-    --bs-table-hover-color: #190019;
+    --bs-table-color: #1E1519;
+    --bs-table-border-color: #EFE4D9;
+    --bs-table-striped-bg: #F8F3EE;
+    --bs-table-striped-color: #1E1519;
+    --bs-table-hover-bg: #F8F3EE;
+    --bs-table-hover-color: #1E1519;
 }
 
 .app-main h1, .app-main h3 { 
-    color: #190019; font-weight: 700;
+    color: #1E1519; font-weight: 700;
 }
 .app-content p, .app-content-header p { 
-    color: #190019; 
+    color: #1E1519; 
 }
 
 .form-control, .form-select,
 .form-control:focus, .form-select:focus {
     background-color: #ffffff;
-    color: #190019;
-    border-color: #DFB6B2;
+    color: #1E1519;
+    border-color: #C9A08F;
 }
 .form-control:focus, .form-select:focus {
-    border-color: #854f6c;
-    box-shadow: 0 0 0 0.2rem rgba(133, 79, 108, 0.2);
+    border-color: #55303B;
+    box-shadow: 0 0 0 0.2rem rgba(201, 160, 143, 0.35);
 }
 .form-control::placeholder { 
-    color: #8a7a86; opacity: 1; 
+    color: #9C8F93; opacity: 1; 
 }
 
 .form-control::file-selector-button {
-    background-color: #f1e4e8;
-    color: #190019;
+    background-color: #EFE4D9;
+    color: #1E1519;
     border: 0;
-    border-right: 1px solid #DFB6B2;
+    border-right: 1px solid #C9A08F;
 }
 .form-control:hover:not(:disabled):not([readonly])::file-selector-button { 
-    background-color: #e6d0d8; }
+    background-color: #C9A08F; }
 
 .btn-tambah, .btn-simpan { 
-    background-color: #522b5b; 
+    background-color: #55303B; 
     color: #fff; 
-    border: 1px solid #522b5b; 
+    border: 1px solid #55303B; 
 }
 
 .btn-tambah:hover, .btn-simpan:hover { 
-    background-color: #2B124C; 
+    background-color: #1E1519; 
     color: #fff; 
 }
 
 .btn-kembali { 
     background-color: #fff; 
-    color: #522b5b; 
-    border: 1px solid #522b5b; 
+    color: #55303B; 
+    border: 1px solid #55303B; 
 }
 
 .btn-kembali:hover { 
-    background-color: #522b5b; 
+    background-color: #55303B; 
     color: #fff; 
 }
 
@@ -270,13 +272,13 @@ html, html[data-bs-theme="dark"], html[data-bs-theme="light"] {
 }
 
 .detail-label { 
-    color: #854f6c; 
+    color: #55303B; 
     font-size: 13px; 
     margin-bottom: 4px; 
 }
 
 .detail-value { 
-    color: #190019; 
+    color: #1E1519; 
     font-weight: 600; 
     margin-bottom: 18px; 
 }
@@ -286,22 +288,22 @@ html, html[data-bs-theme="dark"], html[data-bs-theme="light"] {
 }
 
 .aksi-box { 
-    background: #fbf3ee; 
-    border: 1px solid #FBE4D8; 
+    background: #F8F3EE; 
+    border: 1px solid #EFE4D9; 
     border-radius: 10px; 
     padding: 16px; 
     margin-top: 8px; 
 }
 
 .aksi-box hr { 
-    border-color: #DFB6B2; 
+    border-color: #C9A08F; 
     opacity: 1; 
     margin: 14px 0; 
 }
 
 .activity-body { 
     background-color: #FFFFFF; 
-    color: #854F6C; 
+    color: #55303B; 
     padding: 20px; 
 }
 
@@ -316,10 +318,14 @@ html, html[data-bs-theme="dark"], html[data-bs-theme="light"] {
 .app-main .stat-purple h3,
 .app-main .stat-purple p,
 .app-main .stat-mauve h3,
-.app-main .stat-mauve p,
+.app-main .stat-mauve p {
+    color: #ffffff;
+}
+
+
 .app-main .stat-pink h3,
 .app-main .stat-pink p {
-    color: #ffffff;
+    color: #1E1519;
 }
 
 
@@ -327,3 +333,32 @@ html, html[data-bs-theme="dark"], html[data-bs-theme="light"] {
 input[type="date"] {
     color-scheme: light;
 }
+
+/* Tombol & badge bawaan Bootstrap ikut palet baru*/
+.btn-primary {
+    background-color: #55303B;
+    border-color: #55303B;
+    color: #ffffff;
+}
+.btn-primary:hover, .btn-primary:focus {
+    background-color: #1E1519;
+    border-color: #1E1519;
+    color: #ffffff;
+}
+.text-bg-primary {
+    background-color: #55303B !important;
+    color: #ffffff !important;
+}
+.text-bg-dark {
+    background-color: #1E1519 !important;
+    color: #ffffff !important;
+}
+
+/* Kartu tetap terlihat di atas background putih */
+.card {
+    border: 1px solid #EFE4D9;
+    box-shadow: none;
+}
+
+/* Kartu statistik terakhir jadi krem supaya beda dari yang rose gold */
+.stat-peach { background-color: #EFE4D9; color: #1E1519; }

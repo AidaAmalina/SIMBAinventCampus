@@ -6,7 +6,7 @@ $data_rules = $query->fetchAll(PDO::FETCH_ASSOC);
 <style>
     .aturan-item {
     padding: 16px 0;
-    border-bottom: 1px solid #FBE4D8;
+    border-bottom: 1px solid #EFE4D9;
 }
 
 .aturan-item:first-child {
@@ -19,14 +19,14 @@ $data_rules = $query->fetchAll(PDO::FETCH_ASSOC);
 }
 
 .aturan-judul {
-    color: #190019;
+    color: #1E1519;
     font-weight: 600;
     font-size: 1.05rem;
     margin-bottom: 6px;
 }
 
 .aturan-isi {
-    color: #522b5b;
+    color: #55303B;
     line-height: 1.6;
     padding-left: 1.4rem;
 }

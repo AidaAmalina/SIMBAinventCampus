@@ -2,9 +2,16 @@
 $tcari = $_POST['tcari'] ?? '';
 ?>
 
+<script>
+function konfirmasi(id) {
+    if (confirm("Apakah data akan dihapus?") == true) {
+        window.location.assign('./?page=hapus-barang&id=' + id);
+    }
+}
+</script>
 
 
-    <!-- KONTEN -->
+    <!-- bagian kontennya -->
     <main class="app-main">
 
         <div class="app-content-header">
@@ -81,8 +88,7 @@ $tcari = $_POST['tcari'] ?? '';
                                             <td>
                                                 <a href="./?page=edit-barang&id=<?= $d['id']; ?>" class="btn btn-warning btn-sm">Edit</a>
 
-                                                <a href="./?page=hapus-barang&id=<?= $d['id']; ?>" class="btn btn-danger btn-sm"
-                                                   onclick="return confirm('Yakin ingin menghapus barang ini?')">
+                                                <a href="javascript:konfirmasi(<?= $d['id']; ?>)" class="btn btn-danger btn-sm">
                                                     Hapus
                                                 </a>
                                             

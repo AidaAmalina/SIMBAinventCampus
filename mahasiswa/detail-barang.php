@@ -31,7 +31,7 @@ if ($pinjam !== '' || $kembali !== '') {
                 <div class="d-flex gap-3 flex-wrap">
                     <?php if ($barang['foto']) { ?>
                         <img src="<?= $base; ?>assets/img_barang/<?= e($barang['foto']); ?>"
-                             style="width: 180px; height: 180px; object-fit: contain; border-radius: 10px; border: 1px solid #FBE4D8;"
+                             style="width: 180px; height: 180px; object-fit: contain; border-radius: 10px; border: 1px solid #EFE4D9;"
                              alt="Foto <?= e($barang['nama_barang']); ?>">
                     <?php } ?>
                     <div>
