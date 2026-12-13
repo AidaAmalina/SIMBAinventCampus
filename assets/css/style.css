@@ -1,0 +1,329 @@
+/* SIMBA InventCampus: dipake buat semuanya */
+
+body, button, input, select, textarea {
+    font-family: 'Poppins', sans-serif;
+}
+
+body { 
+    background-color: #fbe4d8; 
+}
+
+/* Sidebar */
+.app-sidebar { 
+    background-color: #190019 !important; 
+}
+.sidebar-brand { 
+    border-bottom: 1px solid rgba(255,255,255,0.12); 
+}
+.sidebar-brand .brand-link {
+    display: flex;
+    align-items: center;
+    padding: 0 1rem;
+    color: #ffffff;
+    white-space: nowrap;
+}
+.sidebar-brand .brand-text { 
+    font-size: 1.05rem; font-weight: 600; 
+}
+.sidebar-brand .bi { 
+    color: #DFB6B2; font-size: 1.3rem; 
+}
+.sidebar-menu .nav-link { 
+    color: #DFB6B2; font-weight: 400; 
+}
+.sidebar-menu .nav-header { 
+    color: #B58AA5; 
+}
+.sidebar-menu .nav-link:hover,
+.sidebar-menu .nav-link.active {
+    background-color: #522b5b !important;
+    color: #ffffff;
+}
+
+/* Navbar */
+.app-header {
+    background-color: #fbe4d8;
+    border-bottom: 1px solid #DFB6B2;
+    box-shadow: 0 2px 8px rgba(25, 0, 25, 0.05);
+}
+.app-header .nav-link { 
+    color: #190019 !important; font-weight: 500; 
+}
+
+/* Area konten */
+.app-main, .app-content, .app-content-header { 
+    background-color: #fbe4d8; 
+}
+.app-content-header h3 { 
+    color: #190019; font-weight: 600; 
+}
+
+/* Kartu */
+.card {
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(25, 0, 25, 0.06);
+}
+.card-header { background-color: #FFFFFF; border-bottom: 1px solid #FBE4D8; }
+.card-title { color: #190019; font-weight: 600; }
+
+/* Footer */
+.app-footer { background-color: white; color: #854f6c; }
+
+/* Tombol utama */
+.btn-simba {
+    background-color: #522b5b;
+    border-color: #522b5b;
+    color: #ffffff;
+    font-weight: 500;
+}
+.btn-simba:hover, .btn-simba:focus {
+    background-color: #2b124c;
+    border-color: #2b124c;
+    color: #ffffff;
+}
+
+/* Tabel */
+.table thead th {
+    background-color: #ffffff;
+    color: #522b5b;
+    font-weight: 600;
+    border-bottom: 2px solid #FBE4D8;
+    white-space: nowrap;
+}
+.table td { 
+    vertical-align: middle; color: #190019; 
+}
+.foto-thumb {
+    width: 52px;
+    height: 52px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #FBE4D8;
+}
+.foto-kosong {
+    width: 52px;
+    height: 52px;
+    border-radius: 8px;
+    background: #FBE4D8;
+    color: #854F6C;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+}
+.foto-preview { 
+    max-width: 180px; border-radius: 10px; border: 1px solid #FBE4D8; 
+}
+
+/* Form */
+.form-label { color: #522b5b; font-weight: 600; }
+.form-control:focus, .form-select:focus {
+    border-color: #854f6c;
+    box-shadow: 0 0 0 0.2rem rgba(133, 79, 108, 0.2);
+}
+
+/* Sapaan dan kartu statistik (dashboard) */
+.welcome-card {
+    background: linear-gradient(120deg, #2B124C, #522B5B);
+    color: #FFFFFF;
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 22px;
+    box-shadow: 0 5px 15px rgba(43, 18, 76, 0.15);
+}
+.welcome-card h3 { font-weight: 700; }
+
+.small-box {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(25, 0, 25, 0.08);
+    margin-bottom: 22px;
+}
+.small-box h3 { font-weight: 600; }
+.small-box .inner { padding: 18px 76px 18px 18px; }
+.small-box p { margin-bottom: 0; font-size: 0.9rem; }
+.small-box .small-box-icon { opacity: 0.25; font-size: 3.5rem; }
+.stat-purple { background-color: #2B124C; color: #FFFFFF; }
+.stat-mauve  { background-color: #522B5B; color: #FFFFFF; }
+.stat-pink   { background-color: #854F6C; color: #FFFFFF; }
+.stat-peach  { background-color: #DFB6B2; color: #190019; }
+
+.teks-ungu { color: #854F6C; }
+
+
+/*tambahan buat halaman admin*/
+
+html, html[data-bs-theme="dark"], html[data-bs-theme="light"] {
+    color-scheme: light;
+    --bs-body-color: #190019;
+    --bs-body-color-rgb: 25, 0, 25;
+    --bs-emphasis-color: #190019;
+    --bs-secondary-color: #854F6C;
+    --bs-border-color: #FBE4D8;
+}
+
+.card {
+    --bs-card-bg: #ffffff;
+    --bs-card-cap-bg: #ffffff;
+    --bs-card-color: #190019;
+}
+
+.table {
+    --bs-table-bg: #fff;
+    --bs-table-color: #190019;
+    --bs-table-border-color: #FBE4D8;
+    --bs-table-striped-bg: #fbf3ee;
+    --bs-table-striped-color: #190019;
+    --bs-table-hover-bg: #fbf3ee;
+    --bs-table-hover-color: #190019;
+}
+
+.app-main h1, .app-main h3 { 
+    color: #190019; font-weight: 700;
+}
+.app-content p, .app-content-header p { 
+    color: #190019; 
+}
+
+.form-control, .form-select,
+.form-control:focus, .form-select:focus {
+    background-color: #ffffff;
+    color: #190019;
+    border-color: #DFB6B2;
+}
+.form-control:focus, .form-select:focus {
+    border-color: #854f6c;
+    box-shadow: 0 0 0 0.2rem rgba(133, 79, 108, 0.2);
+}
+.form-control::placeholder { 
+    color: #8a7a86; opacity: 1; 
+}
+
+.form-control::file-selector-button {
+    background-color: #f1e4e8;
+    color: #190019;
+    border: 0;
+    border-right: 1px solid #DFB6B2;
+}
+.form-control:hover:not(:disabled):not([readonly])::file-selector-button { 
+    background-color: #e6d0d8; }
+
+.btn-tambah, .btn-simpan { 
+    background-color: #522b5b; 
+    color: #fff; 
+    border: 1px solid #522b5b; 
+}
+
+.btn-tambah:hover, .btn-simpan:hover { 
+    background-color: #2B124C; 
+    color: #fff; 
+}
+
+.btn-kembali { 
+    background-color: #fff; 
+    color: #522b5b; 
+    border: 1px solid #522b5b; 
+}
+
+.btn-kembali:hover { 
+    background-color: #522b5b; 
+    color: #fff; 
+}
+
+.bar-cari { 
+    display: flex; 
+    gap: 8px; 
+    align-items: center; 
+    margin-bottom: 16px; 
+}
+
+.bar-cari .cari { 
+    max-width: 350px; 
+}
+
+.col-fit, .col-aksi { 
+    white-space: nowrap; 
+    width: 1%; 
+}
+
+.col-tanggal { 
+    white-space: nowrap; 
+}
+
+.col-isi { 
+    min-width: 250px; 
+    max-width: 380px; 
+}
+
+.col-keperluan { 
+    white-space: normal; 
+    word-wrap: break-word; 
+    min-width: 200px; 
+}
+
+.aksi-btn { 
+    display: flex; 
+    gap: 6px; 
+    flex-wrap: nowrap; 
+}
+
+.detail-label { 
+    color: #854f6c; 
+    font-size: 13px; 
+    margin-bottom: 4px; 
+}
+
+.detail-value { 
+    color: #190019; 
+    font-weight: 600; 
+    margin-bottom: 18px; 
+}
+
+.card { 
+    margin-bottom: 20px; 
+}
+
+.aksi-box { 
+    background: #fbf3ee; 
+    border: 1px solid #FBE4D8; 
+    border-radius: 10px; 
+    padding: 16px; 
+    margin-top: 8px; 
+}
+
+.aksi-box hr { 
+    border-color: #DFB6B2; 
+    opacity: 1; 
+    margin: 14px 0; 
+}
+
+.activity-body { 
+    background-color: #FFFFFF; 
+    color: #854F6C; 
+    padding: 20px; 
+}
+
+.table .col-tengah {
+    text-align: center;
+}
+
+
+/* teks putih di kotak berlatar gelap */
+.app-main .welcome-card h3,
+.app-main .welcome-card p,
+.app-main .stat-purple h3,
+.app-main .stat-purple p,
+.app-main .stat-mauve h3,
+.app-main .stat-mauve p,
+.app-main .stat-pink h3,
+.app-main .stat-pink p {
+    color: #ffffff;
+}
+
+
+/* kotak tanggal tetap terang, termasuk ikon kalender */
+input[type="date"] {
+    color-scheme: light;
+}
