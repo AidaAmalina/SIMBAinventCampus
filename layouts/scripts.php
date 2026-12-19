@@ -3,4 +3,4 @@
 <!-- AdminLTE JS -->
 <script src="<?php echo $base; ?>assets/adminlte/dist/js/adminlte.min.js"></script>
 <!-- JavaScript SIMBA -->
-<script src="<?php echo $base; ?>assets/js/script.js"></script>
+<script src="<?php echo $base; ?>assets/js/script.js?v=2"></script>

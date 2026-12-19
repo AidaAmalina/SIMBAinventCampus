@@ -35,7 +35,7 @@ $tcari = $_POST['tcari'] ?? '';
                                 <i class="bi bi-search"></i> Cari
                             </button>
                         </form>
-                        <table class="table table-bordered table-striped table-hover">
+                        <table class="table table-bordered table-striped table-tengah">
                             <thead>
                                 <tr>
                                     <th>No</th>

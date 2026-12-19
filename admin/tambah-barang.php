@@ -50,81 +50,99 @@ if (isset($_POST['csimpan'])) {
         'foto'        => $namafile
     ]);
 
-alert_redirect('Barang berhasil ditambahkan!', 'index.php?page=barang');}
+    alert_redirect('Barang berhasil ditambahkan!', 'index.php?page=barang');
+}
 ?>
-  <main class="app-main">
-        <div class="app-content-header">
-            <div class="container-fluid">
-                <h3>Tambah Barang</h3>
-            </div>
+
+<main class="app-main">
+    <div class="app-content-header">
+        <div class="container-fluid">
+            <h3>Tambah Barang</h3>
         </div>
+    </div>
 
-        <div class="app-content">
-            <div class="container-fluid">
-                <div class="card">
-                    <div class="card-header">
-                        <h3 class="card-title">Form Tambah Barang</h3>
-                    </div>
+    <div class="app-content">
+        <div class="container-fluid">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Form Tambah Barang</h3>
+                </div>
 
-                    <div class="card-body">
-                        <form method="post" enctype="multipart/form-data">
+                <div class="card-body">
+                    <form method="post" enctype="multipart/form-data">
 
-                            <div class="mb-3">
-                                <label>Kode Barang</label>
-                                <input type="text" name="tkode" class="form-control" required>
-                            </div>
+                        <div class="mb-3">
+                            <label class="form-label">Kode Barang</label>
+                            <input type="text"
+                                   name="tkode"
+                                   class="form-control"
+                                   placeholder="Masukkan kode barang (contoh: BRG-001)"
+                                   required>
+                        </div>
 
-                            <div class="mb-3">
-                                <label>Nama Barang</label>
-                                <input type="text" name="tnama" class="form-control" required>
-                            </div>
+                        <div class="mb-3">
+                            <label class="form-label">Nama Barang</label>
+                            <input type="text"
+                                   name="tnama"
+                                   class="form-control"
+                                   placeholder="Masukkan nama barang (contoh: Proyektor Epson)"
+                                   required>
+                        </div>
 
-                            <div class="mb-3">
-                                <label>Kategori</label>
-                                <input type="text" name="tkategori" class="form-control" required>
-                            </div>
+                        <div class="mb-3">
+                            <label class="form-label">Kategori</label>
+                            <input type="text"
+                                   name="tkategori"
+                                   class="form-control"
+                                   placeholder="Masukkan kategori barang (contoh: Elektronik)"
+                                   required>
+                        </div>
 
-                            <div class="mb-3">
-                                <label>Stok</label>
-                                <input type="number" name="tstok" class="form-control" min="0" required>
-                            </div>
+                        <div class="mb-3">
+                            <label class="form-label">Stok</label>
+                            <input type="number"
+                                   name="tstok"
+                                   class="form-control"
+                                   placeholder="Masukkan jumlah stok barang"
+                                   min="0"
+                                   required>
+                        </div>
 
-                            <div class="mb-3">
-                                <label>Kondisi</label>
-                                <select name="tkondisi" class="form-select" required>
-                                    <option value="">-- Pilih Kondisi --</option>
-                                    <option value="Baik">Baik</option>
-                                    <option value="Rusak Ringan">Rusak Ringan</option>
-                                    <option value="Rusak Berat">Rusak Berat</option>
-                                </select>
-                            </div>
+                        <div class="mb-3">
+                            <label class="form-label">Kondisi</label>
+                            <select name="tkondisi" class="form-select" required>
+                                <option value="" selected disabled>-- Pilih Kondisi --</option>
+                                <option value="Baik">Baik</option>
+                                <option value="Rusak Ringan">Rusak Ringan</option>
+                                <option value="Rusak Berat">Rusak Berat</option>
+                            </select>
+                        </div>
 
-                            <div class="mb-3">
-                                <label>Deskripsi</label>
-                                <textarea name="tdeskripsi" class="form-control" rows="3"></textarea>
-                            </div>
+                        <div class="mb-3">
+                            <label class="form-label">Deskripsi</label>
+                            <textarea name="tdeskripsi"
+                                      class="form-control"
+                                      rows="3"
+                                      placeholder="Masukkan deskripsi atau spesifikasi barang"></textarea>
+                        </div>
 
-                            <div class="mb-3">
-                                <label>Foto Barang</label>
-                                <input type="file" name="tfile" class="form-control" accept=".jpg,.jpeg,.png">
-                                <small class="text-muted">Format JPG/PNG/JPEG, maksimal 2 MB.</small>
-                            </div>
+                        <div class="mb-3">
+                            <label class="form-label">Foto Barang</label>
+                            <input type="file" name="tfile" class="form-control" accept=".jpg,.jpeg,.png">
+                            <small class="text-muted">Format JPG/PNG/JPEG, maksimal 2 MB.</small>
+                        </div>
 
-                            <button type="submit" name="csimpan" class="btn btn-success">
-                                Simpan
-                            </button>
+                        <button type="submit" name="csimpan" class="btn btn-simpan">
+                            <i class="bi bi-save"></i> Simpan
+                        </button>
 
-                            <a href="./?page=barang"  class="btn btn-kembali">
-                                Kembali
-                            </a>
+                        <a href="./?page=barang" class="btn btn-kembali">
+                            <i class="bi bi-arrow-left"></i> Kembali
+                        </a>
 
-                        </form>
-                    </div>
+                    </form>
                 </div>
             </div>
         </div>
-    </main>
-
-
-
-
+    </div>
+</main>

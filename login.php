@@ -22,37 +22,49 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Ngejalanin query lalu ngambil data akun
     $user = $db->sql($sql, [$username, $username])->fetch(PDO::FETCH_ASSOC);
     
+
     // Ngecek akun dan password
-    if ($user && password_verify($password, $user['password'])) { // password_verify() buat nyocokin password dengan hast di database
+    if ($user && password_verify($password, $user['password'])) {
 
-    session_regenerate_id(true);
+        // Mengecek status akun mahasiswa
+        if ($user['role'] == "mahasiswa" && $user['status_akun'] != "disetujui") {
 
-    $_SESSION['id'] = $user['id'];
-    $_SESSION['nama'] = $user['nama'];
-    $_SESSION['username'] = $user['username'];
-    $_SESSION['role'] = $user['role'];
-    // $_SESSION buat nyimpen informasi pengguna yang berhasil login
+            if ($user['status_akun'] == "menunggu") {
+                $error = "Akun Anda masih menunggu persetujuan admin.";
+            } else {
+                $error = "Pendaftaran akun Anda ditolak. Silakan hubungi admin.";
+            }
 
-    // Mengarahkan pengguna sesuai role
-    if ($user['role'] == "admin") {
-        header("Location: admin/index.php"); // header() buat ngarahin pengguna ke halaman sesuai role nya
-        exit;
-    } else {
-        header("Location: mahasiswa/index.php");
-        exit;
-    }
+        } else {
+
+            session_regenerate_id(true);
+
+            $_SESSION['id'] = $user['id'];
+            $_SESSION['nama'] = $user['nama'];
+            $_SESSION['username'] = $user['username'];
+            $_SESSION['role'] = $user['role'];
+
+            // Mengarahkan pengguna sesuai role
+            if ($user['role'] == "admin") {
+                header("Location: admin/index.php");
+                exit;
+            } else {
+                header("Location: mahasiswa/index.php");
+                exit;
+            }
+        }
 
     } else {
         $error = "Username/NIM atau password salah.";
-
     }
-
 }
 ?>
 
 
+
 <!DOCTYPE html>
 <html lang="id">
+
 
 <head>
     <meta charset="UTF-8">
@@ -60,347 +72,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     <title>Login | SIMBA InventCampus</title>
 
-    <!-- AdminLTE CSS -->
     <link rel="stylesheet" href="assets/adminlte/dist/css/adminlte.min.css">
-
-    <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
-
-    <!-- Google Font: Poppins -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-        
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body,
-        button,
-        input,
-        select,
-        textarea {
-            font-family: 'Poppins', sans-serif;
-        }
-        
-        body {
-            margin: 0;
-            background-color: #F8F3EE;
-
-        }
-        .login-container {
-            display: flex;
-            min-height: 100vh;
-        }
-
-        /* BAGIAN KIRI */
-        .bagian-kiri {
-            width: 55%;
-            background: linear-gradient(135deg, #1E1519, #1E1519, #55303B);
-            color: white;
-            padding: 55px 65px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
-
-        .brand-icon {
-            width: 50px;
-            height: 50px;
-            background: rgba(255,255,255,0.15);
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 25px;
-        }
-
-        .brand-name {
-            font-size: 21px;
-            font-weight: 700;
-            margin: 0;
-        }
-
-        .brand-subtitle {
-            font-size: 13px;
-            color: #C9A08F;
-            margin: 0;
-        }
-
-        .left-content {
-            position: relative;
-            z-index: 2;
-            max-width: 550px;
-        }
-
-        .left-content h1 {
-            font-size: 43px;
-            font-weight: 700;
-            line-height: 1.2;
-            margin-bottom: 20px;
-        }
-
-        .left-content h1 span {
-            color: #C9A08F;
-        }
-
-        .left-content p {
-            font-size: 17px;
-            line-height: 1.7;
-            color: #EFE4D9;
-        }
-
-        .illustration {
-            margin-top: 35px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 20px;
-            position: relative;
-            z-index: 2;
-        }
-
-        .illustration-card {
-            width: 125px;
-            height: 130px;
-            border-radius: 20px;
-            background: rgba(255,255,255,0.12);
-            border: 1px solid rgba(255,255,255,0.2);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            gap: 12px;
-            backdrop-filter: blur(5px);
-        }
-
-        .illustration-card i {
-            font-size: 40px;
-            color: #C9A08F;
-        }
-
-        .illustration-card span {
-            font-size: 14px;
-            color: white;
-        }
-
-        .left-footer {
-            color: #C9A08F;
-            font-size: 13px;
-            position: relative;
-            z-index: 2;
-        }
-
-        .circle {
-            position: absolute;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.04);
-        }
-
-        .circle-one {
-            width: 350px;
-            height: 350px;
-            top: -120px;
-            right: -100px;
-        }
-
-        .circle-two {
-            width: 300px;
-            height: 300px;
-            bottom: -120px;
-            left: -100px;
-        }
-
-        /* BAGIAN KANAN */
-        .bagian-kanan {
-            width: 45%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 40px;
-            background: #FFFF;
-        }
-
-        .login-form {
-            width: 100%;
-            max-width: 400px;
-        }
-
-        .login-heading {
-            margin-bottom: 35px;
-        }
-
-        .login-heading h2 {
-            font-size: 30px;
-            font-weight: 700;
-            color: #1E1519;
-            margin-bottom: 8px;
-        }
-
-        .login-heading p {
-            color: #7b8999;
-            font-size: 15px;
-        }
-
-        .form-label {
-            color: #55303B;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
-
-        .input-group {
-            margin-bottom: 22px;
-        }
-
-        .input-group-text {
-            background-color: #ffffff !important;
-            border: 1px solid #C9A08F;
-            border-right: none;
-            color: #55303B;
-            padding: 10px 15px;
-        }
-
-        .form-control {
-            height: 48px;
-            background-color: #ffffff !important;
-            color: #1E1519 !important;
-            border: 1px solid #C9A08F;
-            border-left: none;
-            font-size: 15px;
-            box-shadow: none !important;
-        }
-
-        .form-control:focus {
-            border-color: #55303B;
-        }
-
-        /*buat katerangan dibawah inpu*/
-        .input-help {
-            display: block;
-            color: #8794a3;
-            font-size: 13px;
-            margin-top: -14px;
-            margin-bottom: 22px;
-        }
-
-        /*lupa password*/
-        .lupa-password {
-            display: flex;
-            justify-content: flex-end;
-            margin-top: -12px;
-            margin-bottom: 20px;
-        }
-
-        .lupa-password a {
-            color: #55303B;
-            font-size: 14px;
-            font-weight: 600;
-            text-decoration: none;
-        }
-
-        .lupa-password a:hover {
-            color: #1E1519;
-            text-decoration: underline;
-        }
-
-        .login-button {
-            width: 100%;
-            padding: 12px;
-            border: none;
-            border-radius: 8px;
-            background: #55303B;
-            color: white;
-            font-size: 16px;
-            font-weight: 600;
-            margin-top: 8px;
-            transition: 0.3s;
-        }
-
-        .login-button:hover {
-            background: #1E1519;
-            color: white;
-        }
-
-        .login-info {
-            margin-top: 30px;
-            text-align: center;
-            color: #8794a3;
-            font-size: 13px;
-        }
-
-        .alert {
-            font-size: 14px;
-        }
-
-        /* RESPONSIVE */
-        @media (max-width: 850px) {
-            .bagian-kiri {
-                width: 45%;
-                padding: 35px;
-            }
-
-            .bagian-kanan {
-                width: 55%;
-                padding: 25px;
-            }
-
-            .left-content h1 {
-                font-size: 32px;
-            }
-
-            .illustration {
-                flex-wrap: wrap;
-            }
-        }
-
-        @media (max-width: 600px) {
-            .login-container {
-                flex-direction: column;
-            }
-
-            .bagian-kiri {
-                width: 100%;
-                min-height: 300px;
-                padding: 30px;
-            }
-
-            .left-content {
-                margin-top: 35px;
-            }
-
-            .left-content h1 {
-                font-size: 30px;
-            }
-
-            .left-content p {
-                font-size: 14px;
-            }
-
-            .illustration {
-                display: none;
-            }
-
-            .left-footer {
-                margin-top: 35px;
-            }
-
-            .bagian-kanan {
-                width: 100%;
-                padding: 40px 25px;
-            }
-        }
-    </style>
-
+    <link rel="stylesheet" href="assets/css/style.css?v=<?= time(); ?>">
 </head>
+
 
 <body>
 
@@ -463,7 +139,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         <!-- Footer Kiri -->
         <div class="left-footer">
-            &copy; <?php echo date("Y"); ?> SIMBA InventCampus by AA <3
+            &copy; <?php echo date("Y"); ?> SIMBA InventCampus by AA &lt;3
         </div>
 
     </section>
@@ -493,74 +169,78 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             <?php } ?>
 
-            <!-- FORM LOGIN -->
+             <!-- LOGIN  -->
             <form action="" method="POST">
 
                 <!-- Username -->
-                <label class="form-label" for="username">
-                    Username / NIM
-                </label>
+                <div class="mb-3">
+                    <label class="form-label" for="username">
+                        Username / NIM
+                    </label>
 
-                <div class="input-group">
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="bi bi-person"></i>
+                        </span>
 
-                    <span class="input-group-text">
-                        <i class="bi bi-person"></i>
-                    </span>
-
-                    <input
-                        type="text"
-                        name="username"
-                        id="username"
-                        class="form-control"
-                        placeholder="Masukkan username atau NIM"
-                        required
-                    >
+                        <input
+                            type="text"
+                            name="username"
+                            id="username"
+                            class="form-control"
+                            placeholder="Masukkan username atau NIM"
+                            required
+                        >
+                    </div>
 
                 </div>
-
-                <small class = "input-help">
-                    Gunakan username atau NIM yang telah Anda daftarkan.
-                </small>
 
                 <!-- Password -->
-                <label class="form-label" for="password">
-                    Password
-                </label>
+                <div class="mb-3">
+                    <label class="form-label" for="password">
+                        Password
+                    </label>
 
-                <div class="input-group">
+                    <div class="input-group password-group">
+                        <input
+                            type="password"
+                            name="password"
+                            id="password"
+                            class="form-control"
+                            placeholder="Masukkan password"
+                            required
+                        >
 
-                    <span class="input-group-text">
-                        <i class="bi bi-lock"></i>
-                    </span>
+                        <button type="button" class="btn password-toggle" id="togglePassword">
+                            <i class="bi bi-eye" id="eyeIcon"></i>
+                        </button>
+                    </div>
 
-                    <input
-                        type="password"
-                        name="password"
-                        id="password"
-                        class="form-control"
-                        placeholder="Masukkan password"
-                        required
-                    >
-                    
 
                 </div>
 
-                <div class = "lupa-password">
-                    <a href = '#' onclick = "alert('Untuk reset password, silahkan hubungi Admin/Kasubag kampus.'); return false;">
+                <div class="lupa-password">
+                    <a href="#" onclick="alert('Untuk reset password, silahkan hubungi Admin/Kasubag kampus.'); return false;">
                         Lupa Password?
                     </a>
                 </div>
 
-                <!-- Tombol Login -->
-                <button type="submit" class="login-button">
-
+                <button type="submit" name="login" class="login-button">
                     <i class="bi bi-box-arrow-in-right me-2"></i>
                     Login
-
                 </button>
 
             </form>
 
+
+            <div class="text-center mt-3">
+                <p style="font-size: 14px; color: #8794a3;">
+                    Belum punya akun?
+                    <a href="daftar.php" style="color: #55303B; font-weight: 600; text-decoration: none;">
+                        Buat Akun
+                    </a>
+                </p>
+            </div>
 
             <!-- Informasi -->
             <div class="login-info">
@@ -584,5 +264,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <!-- AdminLTE JS -->
 <script src="assets/adminlte/dist/js/adminlte.min.js"></script>
 <script src="assets/js/script.js"></script>
+
+
+
 </body>
 </html>

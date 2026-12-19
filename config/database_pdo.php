@@ -2,16 +2,37 @@
 
 class Database
 {
+    // biar bisa dibuka pake localhost
     private $db;
-    private $servername = "localhost";
-    private $username = "root";
-    private $password = "";
-    private $dbname = "db_peminjaman_kampus";
+    private $servername;
+    private $username;
+    private $password;
+    private $dbname;
     private $port = "3306";
 
     //koneksi database nya
     public function __construct()
     {
+        // cek apakah aplikasi dijalankan di komputer sendiri (XAMPP) atau di hosting
+        $host = $_SERVER['SERVER_NAME'] ?? '';
+        $ip   = $_SERVER['REMOTE_ADDR'] ?? '';
+        $lokal = in_array($host, ['localhost', '127.0.0.1', '::1'], true)
+            || in_array($ip, ['127.0.0.1', '::1'], true);
+
+        if ($lokal) {
+            // pengaturan lokal (XAMPP)
+            $this->servername = "localhost";
+            $this->username = "root";
+            $this->password = "";
+            $this->dbname = "db_peminjaman_kampus";
+        } else {
+            // pengaturan hosting (InfinityFree)
+            $this->servername = "sql310.infinityfree.com";
+            $this->username = "if0_43685826";
+            $this->password = "krnAid1444";
+            $this->dbname = "if0_43685826_db_peminjaman_kampus";
+        }
+
         try {
             $this->db = new PDO(
                 "mysql:host=$this->servername;port=$this->port;dbname=$this->dbname;charset=utf8mb4",

@@ -1,0 +1,11 @@
+{
+    "require": {
+        "phpoffice/phpspreadsheet": "^5.13",
+        "maennchen/zipstream-php": "3.1.2"
+    },
+    "config": {
+        "platform": {
+            "php": "8.2.4"
+        }
+    }
+}

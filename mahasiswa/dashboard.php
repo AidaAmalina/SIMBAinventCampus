@@ -25,67 +25,149 @@ $terbaru = $db->sql(
     [$id_user]
 )->fetchAll(PDO::FETCH_ASSOC);
 
-$nama_status = [
-    'menunggu_persetujuan' => 'Menunggu Persetujuan',
-    'ditolak' => 'Ditolak',
-    'siap_diambil' => 'Siap Diambil',
-    'sedang_dipinjam' => 'Sedang Dipinjam',
-    'sudah_dikembalikan' => 'Sudah Dikembalikan',
+// nama dan warna status (sama seperti halaman lain)
+$status = [
+    'menunggu_persetujuan' => ['Menunggu Persetujuan', 'warning'],
+    'ditolak'              => ['Ditolak', 'danger'],
+    'siap_diambil'         => ['Siap Diambil', 'success'],
+    'sedang_dipinjam'      => ['Sedang Dipinjam', 'info'],
+    'sudah_dikembalikan'   => ['Sudah Dikembalikan', 'primary'],
 ];
 ?>
 
-<div class="welcome-card">
-    <h3>Selamat Datang, <?= e($_SESSION['nama']); ?>!</h3>
-    <p class="mb-0">Ajukan peminjaman barang kampus dan pantau statusnya di sini.</p>
-</div>
-
-<div class="row">
-    <div class="col-lg-3 col-6">
-        <div class="small-box stat-purple">
-            <div class="inner"><h3><?= (int)$hitung['total']; ?></h3><p>Total Pengajuan</p></div>
-            <i class="bi bi-clipboard-data small-box-icon"></i>
-        </div>
+<!-- BANNER PORTAL MAHASISWA -->
+<div class="mhs-banner mb-4">
+    <div class="mhs-banner-text">
+        <span class="mhs-banner-badge">PORTAL MAHASISWA</span>
+        <h3>Halo, <?= e($_SESSION['nama']); ?>!</h3>
+        <p>Ajukan peminjaman barang kampus dengan cepat dan pantau progres persetujuannya secara langsung.</p>
     </div>
-    <div class="col-lg-3 col-6">
-        <div class="small-box stat-mauve">
-            <div class="inner"><h3><?= (int)$hitung['menunggu']; ?></h3><p>Menunggu Persetujuan</p></div>
-            <i class="bi bi-clock small-box-icon"></i>
-        </div>
-    </div>
-    <div class="col-lg-3 col-6">
-        <div class="small-box stat-pink">
-            <div class="inner"><h3><?= (int)$hitung['siap']; ?></h3><p>Siap Diambil</p></div>
-            <i class="bi bi-bag-check small-box-icon"></i>
-        </div>
-    </div>
-    <div class="col-lg-3 col-6">
-        <div class="small-box stat-peach">
-            <div class="inner"><h3><?= (int)$hitung['dipinjam']; ?></h3><p>Sedang Dipinjam</p></div>
-            <i class="bi bi-box-seam small-box-icon"></i>
-        </div>
+    <div class="mhs-banner-actions">
+        <a href="index.php?page=barang" class="btn btn-mhs-ghost">
+            <i class="bi bi-box-seam me-1"></i> Cek Barang
+        </a>
+        <a href="index.php?page=ajukan" class="btn btn-mhs-light">
+            <i class="bi bi-plus-circle me-1"></i> Ajukan Peminjaman
+        </a>
     </div>
 </div>
 
-<div class="card">
-    <div class="card-header"><h3 class="card-title">Pengajuan Terbaru</h3></div>
-    <div class="card-body p-0 table-responsive">
-        <table class="table mb-0">
-            <thead>
-                <tr><th>Kode</th><th>Barang</th><th>Tanggal</th><th>Status</th></tr>
-            </thead>
-            <tbody>
-            <?php foreach ($terbaru as $row) { ?>
-                <tr>
-                    <td><?= e($row['kode_peminjaman']); ?></td>
-                    <td><?= e($row['barang']); ?></td>
-                    <td><?= tgl($row['tanggal_pinjam']); ?> - <?= tgl($row['tanggal_kembali']); ?></td>
-                    <td><span class="badge text-bg-secondary"><?= e($nama_status[$row['status']] ?? $row['status']); ?></span></td>
-                </tr>
-            <?php } ?>
-            <?php if (!$terbaru) { ?>
-                <tr><td colspan="4" class="text-center py-4 teks-ungu">Belum ada pengajuan.</td></tr>
-            <?php } ?>
-            </tbody>
-        </table>
+<!-- 4 STAT HORIZONTAL (BEDA DARI KPI ADMIN) -->
+<div class="row g-3 mb-4">
+    <div class="col-xl-3 col-sm-6">
+        <div class="mhs-stat-tile tile-dark">
+            <div class="mhs-stat-icon"><i class="bi bi-clipboard-data"></i></div>
+            <div class="mhs-stat-meta">
+                <h4><?= (int)$hitung['total']; ?></h4>
+                <span>Total Pengajuan</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-sm-6">
+        <div class="mhs-stat-tile tile-rose">
+            <div class="mhs-stat-icon"><i class="bi bi-clock"></i></div>
+            <div class="mhs-stat-meta">
+                <h4><?= (int)$hitung['menunggu']; ?></h4>
+                <span>Menunggu Persetujuan</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-sm-6">
+        <div class="mhs-stat-tile tile-berry">
+            <div class="mhs-stat-icon"><i class="bi bi-bag-check"></i></div>
+            <div class="mhs-stat-meta">
+                <h4><?= (int)$hitung['siap']; ?></h4>
+                <span>Siap Diambil</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-sm-6">
+        <div class="mhs-stat-tile tile-mauve">
+            <div class="mhs-stat-icon"><i class="bi bi-box-seam"></i></div>
+            <div class="mhs-stat-meta">
+                <h4><?= (int)$hitung['dipinjam']; ?></h4>
+                <span>Sedang Dipinjam</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- TABEL FULL-WIDTH PENGAJUAN TERBARU -->
+<div class="card mb-4">
+    <div class="card-header">
+        <div>
+            <h3 class="card-title">Pengajuan Terbaru Saya</h3>
+            <small class="text-muted">Menampilkan 5 riwayat pengajuan terakhir</small>
+        </div>
+        <a href="index.php?page=saya" class="simba-link-more">
+            Semua riwayat <i class="bi bi-arrow-right-short"></i>
+        </a>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table simba-table-flush mb-0">
+                <thead>
+                    <tr>
+                        <th>Kode</th>
+                        <th>Barang Dipinjam</th>
+                        <th>Tanggal Pinjam - Kembali</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                <?php foreach ($terbaru as $row) { ?>
+                    <?php [$label, $warna] = $status[$row['status']] ?? [$row['status'], 'secondary']; ?>
+                    <tr>
+                        <td class="fw-semibold teks-ungu"><?= e($row['kode_peminjaman']); ?></td>
+                        <td><?= e($row['barang']); ?></td>
+                        <td class="col-tanggal"><?= tgl($row['tanggal_pinjam']); ?> - <?= tgl($row['tanggal_kembali']); ?></td>
+                        <td><span class="badge text-bg-<?= $warna; ?>"><?= e($label); ?></span></td>
+                    </tr>
+                <?php } ?>
+                <?php if (!$terbaru) { ?>
+                    <tr>
+                        <td colspan="4" class="text-center empty-activity">
+                            <i class="bi bi-inbox"></i>
+                            <p>Belum ada pengajuan peminjaman.</p>
+                        </td>
+                    </tr>
+                <?php } ?>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- 3 KARTU LAYANAN CEPAT DI BAWAH -->
+<div class="row g-3">
+    <div class="col-md-4">
+        <a href="index.php?page=barang" class="mhs-service-card">
+            <div class="mhs-service-icon kpi-dark"><i class="bi bi-box-seam"></i></div>
+            <div>
+                <strong>Jelajahi Daftar Barang</strong>
+                <p>Lihat katalog dan sisa stok inventaris kampus.</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a href="index.php?page=rules" class="mhs-service-card">
+            <div class="mhs-service-icon kpi-rose"><i class="bi bi-book"></i></div>
+            <div>
+                <strong>Aturan Peminjaman</strong>
+                <p>Pahami ketentuan durasi dan tanggung jawab barang.</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a href="index.php?page=saya" class="mhs-service-card">
+            <div class="mhs-service-icon kpi-mauve"><i class="bi bi-clipboard-check"></i></div>
+            <div>
+                <strong>Riwayat Peminjaman</strong>
+                <p>Pantau seluruh status pengajuan dan jadwal kembali.</p>
+            </div>
+        </a>
     </div>
 </div>

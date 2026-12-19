@@ -29,8 +29,8 @@ $status = [
 <?php } ?>
 
 <div class="card">
-    <div class="card-body p-0 table-responsive">
-        <table class="table table-hover mb-0">
+    <div class="card-body table-responsive">
+        <table class="table table-bordered table-striped table-hover align-middle">
             <thead>
                 <tr><th>Kode</th><th>Barang</th><th>Tanggal</th><th>Keperluan</th><th>Status</th></tr>
             </thead>

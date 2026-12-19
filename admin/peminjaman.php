@@ -17,6 +17,15 @@ $query = $db->sql("
 ", [$cari, $cari, $cari, $cari, $cari, $cari]);
 
 $data_peminjaman = $query->fetchAll(PDO::FETCH_ASSOC);
+
+// nama dan warna status
+$status = [
+    'menunggu_persetujuan' => ['Menunggu Persetujuan', 'warning'],
+    'ditolak'              => ['Ditolak', 'danger'],
+    'siap_diambil'         => ['Siap Diambil', 'success'],
+    'sedang_dipinjam'      => ['Sedang Dipinjam', 'info'],
+    'sudah_dikembalikan'   => ['Sudah Dikembalikan', 'primary'],
+];
 ?>
 
     <!-- KONTEN -->
@@ -39,6 +48,7 @@ $data_peminjaman = $query->fetchAll(PDO::FETCH_ASSOC);
                     </div>
 
                     <div class="card-body table-responsive">
+                        
                         <form method="post" action="#" class="bar-cari">
                             <input type="text" name="tcari" class="form-control cari"
                                 value="<?= htmlspecialchars($tcari); ?>"
@@ -48,10 +58,16 @@ $data_peminjaman = $query->fetchAll(PDO::FETCH_ASSOC);
                                 <i class="bi bi-search"></i> Cari
                             </button>
 
+                            <a href="export-peminjaman.php?tcari=<?= urlencode($tcari); ?>"
+                            class="btn btn-success">
+                                <i class="bi bi-file-earmark-excel"></i> Export Excel
+                            </a>
+
                             <?php if ($tcari !== ''): ?>
                                 <a href="./?page=peminjaman" class="btn btn-kembali">Reset</a>
                             <?php endif; ?>
                         </form>
+
                         <table class="table table-bordered table-striped table-hover">
                             <thead>
                                 <tr>
@@ -77,7 +93,12 @@ $data_peminjaman = $query->fetchAll(PDO::FETCH_ASSOC);
                                             <td class="col-fit"><?= date('d-m-Y', strtotime($peminjaman['tanggal_pinjam'])); ?></td>
                                             <td class="col-fit"><?= date('d-m-Y', strtotime($peminjaman['tanggal_kembali'])); ?></td>
                                             <td class="col-keperluan"><?= htmlspecialchars($peminjaman['keperluan']); ?></td>
-                                            <td><?= htmlspecialchars($peminjaman['status']); ?></td>
+                                            
+                                            <?php [$nama, $warna] = $status[$peminjaman['status']] ?? [$peminjaman['status'], 'secondary']; ?>
+                                            <td class="col-fit">
+                                                <span class="badge text-bg-<?= $warna; ?>"><?= htmlspecialchars($nama); ?></span>
+                                            </td>
+
                                             <td class="col-tengah">
                                                 <a href="./?page=detail-peminjaman&id=<?= $peminjaman['id']; ?>"
                                                    class="btn btn-primary btn-sm">

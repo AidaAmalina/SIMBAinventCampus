@@ -112,10 +112,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     <div class="card mb-3">
         <div class="card-header"><h3 class="card-title">Pilih Barang (sertakan jumlah barang yang akan dipinjam)</h3></div>
-        <div class="card-body p-0 table-responsive">
-            <table class="table mb-0">
+        <div class="card-body table-responsive">
+            <table class="table table-bordered table-striped align-middle mb-0">
                 <thead>
-                    <tr><th>Barang</th><th>Kondisi</th><th>Stok</th><th style="width:140px">Jumlah</th></tr>
+                    <tr><th>Barang</th><th>Kondisi</th><th>Stok</th><th style="width:180px">Jumlah</th></tr>
                 </thead>
                 <tbody>
                 <?php foreach ($daftar_barang as $b) { ?>
@@ -124,9 +124,17 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                         <td><?= e($b['kondisi']); ?></td>
                         <td><?= (int)$b['stok']; ?></td>
                         <td>
-                            <input type="number" name="jumlah[<?= $b['id']; ?>]" class="form-control"
-                                   min="0" max="<?= (int)$b['stok']; ?>"
-                                   value="<?= (int)($jumlah[$b['id']] ?? 0); ?>">
+                            <div class="input-group stepper">
+                                <button type="button" class="btn btn-kembali" data-stepper="kurang" aria-label="Kurangi">
+                                    <i class="bi bi-dash"></i>
+                                </button>
+                                <input type="number" name="jumlah[<?= $b['id']; ?>]" class="form-control"
+                                       min="0" max="<?= (int)$b['stok']; ?>"
+                                       value="<?= (int)($jumlah[$b['id']] ?? 0); ?>" readonly>
+                                <button type="button" class="btn btn-kembali" data-stepper="tambah" aria-label="Tambah">
+                                    <i class="bi bi-plus"></i>
+                                </button>
+                            </div>
                         </td>
                     </tr>
                 <?php } ?>

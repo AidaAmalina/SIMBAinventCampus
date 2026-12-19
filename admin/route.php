@@ -33,6 +33,11 @@ switch ($p) {
         require_once 'detail-pengembalian.php';
         break;
 
+     // ---------- persetujuan akun ----------
+    case 'akun':
+        require_once 'akun.php';
+        break;
+
     // ---------- rules peminjaman ----------
     case 'rules':
         require_once 'rules.php';

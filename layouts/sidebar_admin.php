@@ -1,26 +1,32 @@
 <?php
-$page = $page ?? 'dashboard';
+$page =$page ?? 'dashboard';
 
 // menu dianggap aktif kalau halaman yang dibuka termasuk grupnya
 $aktif = function (array $grup) use ($page) {
-    return in_array($page, $grup, true) ? 'active' : '';
+    return in_array($page,$grup, true) ? 'active' : '';
 };
 ?>
-<aside class="app-sidebar shadow" data-bs-theme="dark">
+<aside class="app-sidebar" data-bs-theme="dark">
     <div class="sidebar-brand">
         <a href="./" class="brand-link">
-            <i class="bi bi-building me-2"></i>
-            <span class="brand-text fw-bold">SIMBA InventCampus</span>
+            <span class="simba-brand-badge"><i class="bi bi-building"></i></span>
+            <span class="brand-text">SIMBA</span>
         </a>
     </div>
 
     <div class="sidebar-wrapper">
+        <div class="simba-side-cta">
+            <a href="./?page=tambah-barang" class="btn-side-cta">
+                <i class="bi bi-plus-lg"></i> Tambah Barang
+            </a>
+        </div>
+        
         <nav class="mt-2">
             <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" role="navigation">
 
                 <li class="nav-item">
                     <a href="./" class="nav-link <?php echo $aktif(['dashboard']); ?>">
-                        <i class="nav-icon bi bi-speedometer2"></i><p>Dashboard</p>
+                        <i class="nav-icon bi bi-grid"></i><p>Dashboard</p>
                     </a>
                 </li>
 
@@ -50,7 +56,13 @@ $aktif = function (array $grup) use ($page) {
                 <li class="nav-header">AKUN</li>
 
                 <li class="nav-item">
-                    <a href="../logout.php" class="nav-link">
+                    <a href="./?page=akun" class="nav-link <?php echo $aktif(['akun']); ?>">
+                        <i class="nav-icon bi bi-person-check"></i><p>Persetujuan Akun</p>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="../logout.php" class="nav-link nav-link-logout">
                         <i class="nav-icon bi bi-box-arrow-right"></i><p>Logout</p>
                     </a>
                 </li>
